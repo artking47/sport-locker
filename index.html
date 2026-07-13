@@ -164,72 +164,9 @@
         </header>
 
         <!-- ═══════════════ CONTENIDO PRINCIPAL ═══════════════ -->
-        <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- COLUMNA 1: FORMULARIO -->
-                <div class="lg:col-span-1">
-                    <div class="bg-brand-cardBg p-6 rounded-2xl border border-slate-800 shadow-2xl sticky top-24">
-                        <h2 class="text-sm font-extrabold uppercase tracking-widest text-white mb-5 flex items-center gap-2">
-                            <span class="w-2 h-5 bg-brand-neon rounded-sm inline-block"></span>
-                            Añadir al Locker
-                        </h2>
-                        <form id="sport-form" onsubmit="window.handleFormSubmit(event)" class="space-y-3.5">
-                            <div>
-                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Categoría</label>
-                                <select id="input-category" required class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
-                                    <option value="camiseta">🎽 Camiseta / Jersey</option>
-                                    <option value="shorts">🩳 Shorts / Bermudas</option>
-                                    <option value="pantalon">👖 Pantalón / Jogger</option>
-                                    <option value="zapatos">👟 Zapatos / Botas</option>
-                                    <option value="gorra">🧢 Gorra / Accesorio</option>
-                                    <option value="otro">📦 Otro</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Artículo</label>
-                                <input type="text" id="input-name" required placeholder="Ej. Real Madrid 2026" class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Precio</label>
-                                    <div class="relative">
-                                        <span class="absolute inset-y-0 left-3 flex items-center text-slate-500 font-bold text-sm">$</span>
-                                        <input type="number" id="input-price" step="0.01" min="0" required placeholder="89.99" class="w-full bg-brand-darkBg pl-7 pr-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Talla</label>
-                                    <input type="text" id="input-size" placeholder="M / 42" class="w-full bg-brand-darkBg px-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Prioridad</label>
-                                <div class="flex gap-2">
-                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="high" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-red-400/60 peer-checked:bg-red-500/10 peer-checked:text-red-400 select-none">Alta</div></label>
-                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="medium" class="hidden peer" checked><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-orange-400/60 peer-checked:bg-orange-500/10 peer-checked:text-orange-400 select-none">Media</div></label>
-                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="low" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-blue-400/60 peer-checked:bg-blue-500/10 peer-checked:text-blue-400 select-none">Baja</div></label>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Foto (Opcional)</label>
-                                <div class="flex items-center gap-3">
-                                    <div id="image-preview-container" class="w-12 h-12 rounded-xl bg-brand-darkBg border border-slate-700 flex items-center justify-center overflow-hidden flex-shrink-0">
-                                        <svg id="image-placeholder-icon" class="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                                        <img id="item-image-preview" class="w-full h-full object-cover hidden">
-                                    </div>
-                                    <input type="file" id="input-image" accept="image/*" class="w-full text-[10px] text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-slate-800 file:text-brand-neon hover:file:bg-slate-700 cursor-pointer">
-                                </div>
-                            </div>
-                            <button type="submit" class="w-full bg-brand-neon hover:bg-brand-neonHover text-brand-darkBg font-extrabold uppercase tracking-widest py-3 px-4 rounded-xl text-[11px] transition-p shadow-lg shadow-lime-500/20 flex justify-center items-center gap-2 active:scale-95">
-                                Fichar al Locker
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- COLUMNA 2+3: FILTROS Y GRID -->
-                <div class="lg:col-span-2 space-y-5">
-                    <div class="bg-brand-cardBg p-4 rounded-2xl border border-slate-800 shadow-xl space-y-3">
+        <main class="flex-grow max-w-3xl w-full mx-auto px-4 py-6 relative z-10">
+            <div class="space-y-5">
+                <div class="bg-brand-cardBg p-4 rounded-2xl border border-slate-800 shadow-xl space-y-3">
                         <div class="flex flex-col sm:flex-row gap-3">
                             <div class="flex flex-col gap-1.5 flex-1">
                                 <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Estado</span>
@@ -258,6 +195,76 @@
                 </div>
             </div>
         </main>
+
+        <!-- FLOATING ACTION BUTTON -->
+        <button onclick="window.openModal()" class="fixed bottom-6 right-6 z-40 bg-brand-neon hover:bg-brand-neonHover text-brand-darkBg p-4 rounded-full shadow-lg shadow-lime-500/30 transition-transform hover:scale-110 active:scale-95 focus:outline-none flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+
+        <!-- MODAL DE FORMULARIO -->
+        <div id="item-modal" class="hidden fixed inset-0 z-50 bg-brand-darkBg/90 backdrop-blur-sm flex-col items-center justify-center p-4">
+            <div class="bg-brand-cardBg p-6 rounded-2xl border border-slate-800 shadow-2xl w-full max-w-md relative animate-slide-in">
+                <button onclick="window.closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+                <h2 id="modal-title" class="text-sm font-extrabold uppercase tracking-widest text-white mb-5 flex items-center gap-2">
+                    <span class="w-2 h-5 bg-brand-neon rounded-sm inline-block"></span>
+                    Nuevo Fichaje
+                </h2>
+                <form id="sport-form" onsubmit="window.handleFormSubmit(event)" class="space-y-3.5">
+                    <input type="hidden" id="item-id">
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Categoría</label>
+                        <select id="input-category" required class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                            <option value="camiseta">🎽 Camiseta / Jersey</option>
+                            <option value="shorts">🩳 Shorts / Bermudas</option>
+                            <option value="pantalon">👖 Pantalón / Jogger</option>
+                            <option value="zapatos">👟 Zapatos / Botas</option>
+                            <option value="gorra">🧢 Gorra / Accesorio</option>
+                            <option value="otro">📦 Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Artículo</label>
+                        <input type="text" id="input-name" required placeholder="Ej. Real Madrid 2026" class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Precio</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-3 flex items-center text-slate-500 font-bold text-sm">$</span>
+                                <input type="number" id="input-price" step="0.01" min="0" required placeholder="89.99" class="w-full bg-brand-darkBg pl-7 pr-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Talla</label>
+                            <input type="text" id="input-size" placeholder="M / 42" class="w-full bg-brand-darkBg px-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Prioridad</label>
+                        <div class="flex gap-2">
+                            <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="high" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-red-400/60 peer-checked:bg-red-500/10 peer-checked:text-red-400 select-none">Alta</div></label>
+                            <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="medium" class="hidden peer" checked><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-orange-400/60 peer-checked:bg-orange-500/10 peer-checked:text-orange-400 select-none">Media</div></label>
+                            <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="low" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-blue-400/60 peer-checked:bg-blue-500/10 peer-checked:text-blue-400 select-none">Baja</div></label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Foto (Opcional)</label>
+                        <div class="flex items-center gap-3">
+                            <div id="image-preview-container" class="w-12 h-12 rounded-xl bg-brand-darkBg border border-slate-700 flex items-center justify-center overflow-hidden flex-shrink-0">
+                                <svg id="image-placeholder-icon" class="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <img id="item-image-preview" class="w-full h-full object-cover hidden">
+                            </div>
+                            <input type="file" id="input-image" accept="image/*" class="w-full text-[10px] text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-slate-800 file:text-brand-neon hover:file:bg-slate-700 cursor-pointer">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-neon hover:bg-brand-neonHover text-brand-darkBg font-extrabold uppercase tracking-widest py-3 px-4 rounded-xl text-[11px] transition-p shadow-lg shadow-lime-500/20 flex justify-center items-center gap-2 active:scale-95 mt-4">
+                        Guardar Fichaje
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- ═══════════════ TOASTS ═══════════════ -->
@@ -602,10 +609,52 @@
             });
         }
 
+        window.openModal = () => {
+            document.getElementById('sport-form').reset();
+            document.getElementById('item-id').value = '';
+            document.getElementById('modal-title').innerHTML = '<span class="w-2 h-5 bg-brand-neon rounded-sm inline-block"></span> Nuevo Fichaje';
+            resetImagePreview();
+            document.getElementById('item-modal').classList.remove('hidden');
+            document.getElementById('item-modal').classList.add('flex');
+        };
+
+        window.closeModal = () => {
+            document.getElementById('item-modal').classList.add('hidden');
+            document.getElementById('item-modal').classList.remove('flex');
+        };
+
+        window.editItem = (id) => {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-title').innerHTML = '<span class="w-2 h-5 bg-brand-neon rounded-sm inline-block"></span> Editar Fichaje';
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('input-name').value = item.name;
+            document.getElementById('input-category').value = item.category;
+            document.getElementById('input-price').value = item.price;
+            document.getElementById('input-size').value = item.size || '';
+            
+            document.querySelector(`input[name="priority"][value="${item.priority || 'medium'}"]`).checked = true;
+
+            if (item.image) {
+                state.compressedImage = item.image;
+                els.imagePreview.src = item.image;
+                els.imagePreview.classList.remove('hidden');
+                els.imagePlaceholder.classList.add('hidden');
+            } else {
+                resetImagePreview();
+            }
+
+            document.getElementById('item-modal').classList.remove('hidden');
+            document.getElementById('item-modal').classList.add('flex');
+        };
+
         window.handleFormSubmit = async (e) => {
             e.preventDefault();
             if(!state.user) return;
             
+            const itemId = document.getElementById('item-id').value;
+
             const item = {
                 category: document.getElementById('input-category').value,
                 name: document.getElementById('input-name').value.trim(),
@@ -614,15 +663,20 @@
                 priority: document.querySelector('input[name="priority"]:checked')?.value || 'medium',
                 image: state.compressedImage,
                 bought: false,
-                createdAt: Date.now()
+                updatedAt: Date.now()
             };
 
             try {
-                const newRef = doc(collection(db, `users/${state.user.uid}/items`));
-                await setDoc(newRef, item);
-                e.target.reset();
-                resetImagePreview();
-                showToast('Fichaje guardado en la nube ☁️', 'success');
+                if (itemId) {
+                    await setDoc(doc(db, `users/${state.user.uid}/items`, itemId), item, { merge: true });
+                    showToast('Fichaje actualizado', 'success');
+                } else {
+                    item.createdAt = Date.now();
+                    const newRef = doc(collection(db, `users/${state.user.uid}/items`));
+                    await setDoc(newRef, item);
+                    showToast('Fichaje guardado', 'success');
+                }
+                closeModal();
             } catch(err) {
                 showToast('Error al guardar', 'error');
             }
@@ -707,12 +761,13 @@
                 
                 let imgHtml = '';
                 if(i.image) {
-                    imgHtml = `<img src="${i.image}" class="w-full h-40 object-cover rounded-xl mb-3 ${i.bought?'opacity-50 grayscale':''}">`;
+                    imgHtml = `<div class="w-full h-40 bg-white/5 backdrop-blur-sm rounded-xl mb-3 flex items-center justify-center p-2"><img src="${i.image}" class="w-full h-full object-contain drop-shadow-2xl ${i.bought?'opacity-50 grayscale':''}"></div>`;
                 } else {
                     imgHtml = `<div class="w-full h-24 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center mb-3 ${i.bought?'opacity-50':''}">
                                    <svg class="w-8 h-8 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                </div>`;
                 }
+
 
                 card.innerHTML = `
                     ${imgHtml}
@@ -727,7 +782,10 @@
                         <button onclick="window.toggleBought('${i.id}', ${i.bought})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${i.bought?'bg-slate-800 text-slate-400':'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}">
                             ${i.bought ? '⏪ A pendientes' : '✅ Marcar fichado'}
                         </button>
-                        <button onclick="window.deleteItem('${i.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                        <div class="flex gap-2">
+                            <button onclick="window.editItem('${i.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-slate-700 focus:outline-none"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg></button>
+                            <button onclick="window.deleteItem('${i.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 focus:outline-none"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                        </div>
                     </div>
                 `;
                 grid.appendChild(card);
