@@ -1,0 +1,16 @@
+{
+  "name": "Sport Locker",
+  "short_name": "Locker",
+  "description": "Tu colección personal de equipamiento deportivo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
