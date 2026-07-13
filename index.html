@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Locker – Mi Colección Deportiva</title>
+    <meta name="description" content="Mi lista de deseos y colección de equipamiento deportivo personal.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            neon:     '#a3e635',
+                            neonHover:'#84cc16',
+                            darkBg:   '#090d16',
+                            cardBg:   '#111827',
+                            border:   '#1e293b'
+                        }
+                    },
+                    keyframes: {
+                        'slide-in': { '0%': { opacity: '0', transform: 'translateY(20px) scale(0.97)' }, '100%': { opacity: '1', transform: 'translateY(0) scale(1)' } },
+                        'fade-in': { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        'pop': { '0%': { transform: 'scale(0.85)', opacity: '0' }, '70%': { transform: 'scale(1.04)' }, '100%': { transform: 'scale(1)', opacity: '1' } }
+                    },
+                    animation: {
+                        'slide-in': 'slide-in 0.35s cubic-bezier(0.16,1,0.3,1) both',
+                        'fade-in':  'fade-in 0.25s ease both',
+                        'pop':      'pop 0.3s cubic-bezier(0.16,1,0.3,1) both'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #090d16; }
+        body::before {
+            content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background: radial-gradient(ellipse 60% 40% at 85% 10%, rgba(163,230,53,.07), transparent),
+                        radial-gradient(ellipse 50% 50% at 15% 90%, rgba(30,41,59,.35), transparent);
+        }
+        .transition-p { transition: all 0.22s cubic-bezier(0.4,0,0.2,1); }
+        ::-webkit-scrollbar { width:5px; height:5px; }
+        ::-webkit-scrollbar-track { background:#090d16; }
+        ::-webkit-scrollbar-thumb { background:#1e293b; border-radius:10px; }
+        ::-webkit-scrollbar-thumb:hover { background:#a3e635; }
+        #modal-backdrop, .confirm-overlay { backdrop-filter: blur(6px); }
+        .card-delay-0 { animation-delay:0ms } .card-delay-1 { animation-delay:60ms } .card-delay-2 { animation-delay:120ms }
+        .card-delay-3 { animation-delay:180ms } .card-delay-4 { animation-delay:240ms } .card-delay-5 { animation-delay:300ms }
+        input:focus, select:focus, textarea:focus { outline: none; ring: 0; }
+        .dot-high { background:#f87171; box-shadow:0 0 6px #f87171aa; }
+        .dot-medium { background:#fb923c; box-shadow:0 0 6px #fb923caa; }
+        .dot-low { background:#60a5fa; box-shadow:0 0 6px #60a5faaa; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col relative overflow-hidden">
+
+    <!-- ═══════════════ PANTALLA AUTH (SPLASH) ═══════════════ -->
+    <div id="auth-screen" class="fixed inset-0 z-[100] bg-brand-darkBg flex flex-col items-center justify-center p-4">
+        <div class="max-w-sm w-full bg-brand-cardBg p-8 rounded-3xl border border-slate-800 shadow-2xl text-center">
+            <div class="bg-brand-neon text-brand-darkBg p-4 rounded-2xl inline-flex mb-6 shadow-lg shadow-lime-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-black uppercase tracking-tight text-white mb-2">Sport <span class="text-brand-neon">Locker</span></h1>
+            <p class="text-slate-400 text-sm mb-8">Cloud Sync & Security</p>
+
+            <div id="auth-buttons" class="space-y-4 w-full">
+                <button id="btn-google" class="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-4 rounded-xl text-sm transition-p flex justify-center items-center gap-3">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Continuar con Google
+                </button>
+
+                <div id="email-divider" class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-slate-700"></div>
+                    <span class="flex-shrink-0 mx-4 text-slate-500 text-xs font-bold uppercase">O manualmente</span>
+                    <div class="flex-grow border-t border-slate-700"></div>
+                </div>
+
+                <form id="email-login-form" onsubmit="window.handleEmailLogin(event)" class="space-y-3">
+                    <input type="email" id="login-email" required placeholder="Correo electrónico" class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                    <div class="relative">
+                        <input type="password" id="login-password" required placeholder="Contraseña" class="w-full bg-brand-darkBg pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                        <button type="button" onclick="window.togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-brand-neon transition-p focus:outline-none">
+                            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-cardBg hover:bg-slate-800 text-white border border-slate-700 font-bold py-2.5 px-4 rounded-xl text-sm transition-p">
+                        Ingresar
+                    </button>
+                    <div class="text-center pt-1">
+                        <button type="button" onclick="window.resetPassword()" class="text-[10px] text-slate-500 hover:text-brand-neon underline focus:outline-none">¿No tienes contraseña o la olvidaste?</button>
+                    </div>
+                </form>
+
+                <button id="btn-passkey" class="hidden w-full bg-brand-neon hover:bg-brand-neonHover text-brand-darkBg font-extrabold py-3.5 px-4 rounded-xl text-sm transition-p flex justify-center items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" /></svg>
+                    Entrar con Huella / FaceID
+                </button>
+            </div>
+
+            <div id="auth-loading" class="hidden flex-col items-center justify-center py-4">
+                <div class="w-8 h-8 border-4 border-brand-neon border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-slate-400 text-[10px] mt-3 font-bold uppercase tracking-widest" id="auth-status">Autenticando...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor principal de la app -->
+    <div id="app-wrapper" class="hidden flex-col min-h-screen">
+        
+        <!-- ═══════════════ CABECERA ═══════════════ -->
+        <header class="bg-brand-darkBg/80 backdrop-blur-md border-b border-slate-800 py-4 sticky top-0 z-40 shadow-2xl">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-brand-neon text-brand-darkBg p-2.5 rounded-xl shadow-lg shadow-lime-500/20 font-black flex items-center justify-center cursor-default">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black uppercase tracking-tight text-white">Sport <span class="text-brand-neon">Locker</span></h1>
+                        <p class="text-[10px] text-slate-400 font-medium tracking-wider" id="user-email">Cargando usuario...</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="flex items-center gap-0 bg-brand-cardBg/90 rounded-2xl border border-slate-800 shadow-inner w-full md:w-auto overflow-hidden">
+                    <div class="px-4 py-2.5 text-center min-w-[80px]">
+                        <span class="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">Objetivos</span>
+                        <span id="stat-pending-count" class="text-lg font-black text-white leading-tight">0</span>
+                    </div>
+                    <div class="border-x border-slate-800 px-4 py-2.5 text-center min-w-[110px]">
+                        <span class="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">Presupuesto</span>
+                        <span id="stat-pending-price" class="text-lg font-black text-brand-neon leading-tight">$0.00</span>
+                    </div>
+                    <div class="px-4 py-2.5 text-center min-w-[80px]">
+                        <span class="block text-[9px] text-slate-500 font-bold uppercase tracking-widest">Fichados</span>
+                        <span id="stat-bought-count" class="text-lg font-black text-emerald-400 leading-tight">0</span>
+                    </div>
+                </div>
+
+                <!-- Acciones -->
+                <div class="flex gap-2">
+                    <button onclick="window.toggleFingerprint()" id="btn-toggle-fp" title="Configurar bloqueo por huella" class="p-2.5 rounded-xl bg-brand-cardBg border border-slate-800 text-slate-400 hover:text-brand-neon hover:border-brand-neon/30 transition-p">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+                    </button>
+                    <button onclick="window.logout()" title="Cerrar Sesión" class="p-2.5 rounded-xl bg-brand-cardBg border border-slate-800 text-slate-400 hover:text-red-400 hover:border-red-400/30 transition-p">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════════ CONTENIDO PRINCIPAL ═══════════════ -->
+        <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- COLUMNA 1: FORMULARIO -->
+                <div class="lg:col-span-1">
+                    <div class="bg-brand-cardBg p-6 rounded-2xl border border-slate-800 shadow-2xl sticky top-24">
+                        <h2 class="text-sm font-extrabold uppercase tracking-widest text-white mb-5 flex items-center gap-2">
+                            <span class="w-2 h-5 bg-brand-neon rounded-sm inline-block"></span>
+                            Añadir al Locker
+                        </h2>
+                        <form id="sport-form" onsubmit="window.handleFormSubmit(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Categoría</label>
+                                <select id="input-category" required class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                                    <option value="camiseta">🎽 Camiseta / Jersey</option>
+                                    <option value="shorts">🩳 Shorts / Bermudas</option>
+                                    <option value="pantalon">👖 Pantalón / Jogger</option>
+                                    <option value="zapatos">👟 Zapatos / Botas</option>
+                                    <option value="gorra">🧢 Gorra / Accesorio</option>
+                                    <option value="otro">📦 Otro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Artículo</label>
+                                <input type="text" id="input-name" required placeholder="Ej. Real Madrid 2026" class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Precio</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-3 flex items-center text-slate-500 font-bold text-sm">$</span>
+                                        <input type="number" id="input-price" step="0.01" min="0" required placeholder="89.99" class="w-full bg-brand-darkBg pl-7 pr-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Talla</label>
+                                    <input type="text" id="input-size" placeholder="M / 42" class="w-full bg-brand-darkBg px-3 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Prioridad</label>
+                                <div class="flex gap-2">
+                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="high" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-red-400/60 peer-checked:bg-red-500/10 peer-checked:text-red-400 select-none">Alta</div></label>
+                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="medium" class="hidden peer" checked><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-orange-400/60 peer-checked:bg-orange-500/10 peer-checked:text-orange-400 select-none">Media</div></label>
+                                    <label class="flex-1 cursor-pointer"><input type="radio" name="priority" value="low" class="hidden peer"><div class="text-center py-2 rounded-xl border border-slate-700 text-[10px] font-bold text-slate-500 peer-checked:border-blue-400/60 peer-checked:bg-blue-500/10 peer-checked:text-blue-400 select-none">Baja</div></label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">Foto (URL)</label>
+                                <input type="url" id="input-image" placeholder="https://..." class="w-full bg-brand-darkBg px-3.5 py-2.5 rounded-xl border border-slate-700 text-slate-100 text-sm focus:ring-2 focus:ring-brand-neon">
+                            </div>
+                            <button type="submit" class="w-full bg-brand-neon hover:bg-brand-neonHover text-brand-darkBg font-extrabold uppercase tracking-widest py-3 px-4 rounded-xl text-[11px] transition-p shadow-lg shadow-lime-500/20 flex justify-center items-center gap-2 active:scale-95">
+                                Fichar al Locker
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 2+3: FILTROS Y GRID -->
+                <div class="lg:col-span-2 space-y-5">
+                    <div class="bg-brand-cardBg p-4 rounded-2xl border border-slate-800 shadow-xl space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="flex flex-col gap-1.5 flex-1">
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Estado</span>
+                                <div class="flex rounded-xl bg-brand-darkBg p-1 border border-slate-700">
+                                    <button onclick="window.setStatusFilter('all')" id="filter-btn-all" class="flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-p bg-brand-neon text-brand-darkBg">Todo</button>
+                                    <button onclick="window.setStatusFilter('pending')" id="filter-btn-pending" class="flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-p text-slate-400 hover:text-white">Pendientes</button>
+                                    <button onclick="window.setStatusFilter('bought')" id="filter-btn-bought" class="flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-p text-slate-400 hover:text-white">Fichados</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Ordenar</span>
+                                <select id="sort-select" onchange="window.render()" class="bg-brand-darkBg px-3 py-1.5 rounded-xl border border-slate-700 text-slate-100 text-[10px] font-bold focus:ring-2 focus:ring-brand-neon">
+                                    <option value="date-desc">⬇ Más reciente</option>
+                                    <option value="price-desc">💰 Mayor precio</option>
+                                    <option value="priority">🔴 Prioridad</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    
+                    <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-20 px-4 bg-brand-cardBg rounded-2xl border border-dashed border-slate-800">
+                        <p class="text-sm text-slate-400">No hay artículos. ¡Añade tu primer fichaje!</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══════════════ TOASTS ═══════════════ -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ═══════════════ SCRIPTS (FIREBASE + WEBAUTHN) ═══════════════ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // 1. Configuración de Firebase
+        const firebaseConfig = {
+          apiKey: "AIzaSyCSeWmG9aCTMoP5ibsD_w5miezoYDhVNf8",
+          authDomain: "sport-locker-362c9.firebaseapp.com",
+          projectId: "sport-locker-362c9",
+          storageBucket: "sport-locker-362c9.firebasestorage.app",
+          messagingSenderId: "67732828022",
+          appId: "1:67732828022:web:e92ac468401efeed6a9457"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // 2. Estado Global
+        const state = {
+            items: [],
+            statusFilter: 'all',
+            categoryFilter: 'all',
+            user: null,
+            unsubDb: null
+        };
+
+        // 3. Helpers WebAuthn
+        function bufferToBase64url(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let str = '';
+            for (let c of bytes) str += String.fromCharCode(c);
+            return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+        }
+        function base64urlToBuffer(b64u) {
+            const padding = '='.repeat((4 - b64u.length % 4) % 4);
+            const base64 = (b64u + padding).replace(/\-/g, '+').replace(/_/g, '/');
+            const rawData = atob(base64);
+            const out = new Uint8Array(rawData.length);
+            for (let i = 0; i < rawData.length; ++i) out[i] = rawData.charCodeAt(i);
+            return out.buffer;
+        }
+
+        // 4. Funciones Auth & UI Lock
+        const els = {
+            authScreen: document.getElementById('auth-screen'),
+            appWrapper: document.getElementById('app-wrapper'),
+            btnGoogle: document.getElementById('btn-google'),
+            btnPasskey: document.getElementById('btn-passkey'),
+            authButtons: document.getElementById('auth-buttons'),
+            authLoading: document.getElementById('auth-loading'),
+            authStatus: document.getElementById('auth-status'),
+            userEmail: document.getElementById('user-email'),
+            emailForm: document.getElementById('email-login-form'),
+            emailDivider: document.getElementById('email-divider')
+        };
+
+        function setAuthLoading(msg) {
+            els.authButtons.classList.add('hidden');
+            els.authLoading.classList.remove('hidden');
+            els.authLoading.classList.add('flex');
+            els.authStatus.textContent = msg;
+        }
+
+        function unlockApp() {
+            els.authScreen.classList.add('hidden');
+            els.appWrapper.classList.remove('hidden');
+            els.appWrapper.classList.add('flex');
+            document.body.classList.remove('overflow-hidden');
+            els.userEmail.textContent = state.user.email;
+            loadFirestoreData();
+            updateFpButton();
+        }
+
+        async function verifyPasskeyLocal() {
+            const credId = localStorage.getItem('sportlocker_passkey');
+            if (!credId) return true; // No configurado
+            try {
+                const publicKey = {
+                    challenge: new Uint8Array(32),
+                    allowCredentials: [{ id: base64urlToBuffer(credId), type: 'public-key' }],
+                    userVerification: "required"
+                };
+                const assertion = await navigator.credentials.get({ publicKey });
+                return !!assertion;
+            } catch (e) {
+                console.error('Passkey cancelado o error', e);
+                return false;
+            }
+        }
+
+        // Eventos Auth
+        els.btnGoogle.onclick = async () => {
+            if (window.location.protocol === 'file:') {
+                showToast('Error: Firebase Auth no funciona si abres el archivo localmente (file://). Necesitas un servidor local.', 'error');
+                return;
+            }
+            try {
+                setAuthLoading('Conectando con Google...');
+                await signInWithPopup(auth, new GoogleAuthProvider());
+                // onAuthStateChanged se encargará del resto
+            } catch (e) {
+                console.error("Error completo de Auth:", e);
+                els.authButtons.classList.remove('hidden');
+                els.authLoading.classList.add('hidden');
+                showToast(e.message || 'Error al iniciar sesión', 'error');
+            }
+        };
+
+        window.handleEmailLogin = async (e) => {
+            e.preventDefault();
+            if (window.location.protocol === 'file:') {
+                showToast('Error: Firebase Auth no funciona localmente. Usa el servidor.', 'error');
+                return;
+            }
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                setAuthLoading('Verificando credenciales...');
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (e) {
+                console.error("Error email login:", e);
+                els.authButtons.classList.remove('hidden');
+                els.authLoading.classList.add('hidden');
+                
+                let msg = 'Error al iniciar sesión';
+                if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password') msg = 'Correo o contraseña incorrectos';
+                else if (e.code === 'auth/operation-not-allowed') msg = 'Falta habilitar "Correo/Contraseña" en Firebase Console';
+                else if (e.code === 'auth/user-not-found') msg = 'El usuario no existe';
+                else if (e.code === 'auth/invalid-email') msg = 'Formato de correo inválido';
+                else msg = e.message;
+                
+                showToast(msg, 'error');
+            }
+        };
+
+        window.resetPassword = async () => {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) {
+                showToast('Escribe tu correo arriba primero', 'error');
+                return;
+            }
+            try {
+                setAuthLoading('Enviando enlace...');
+                await sendPasswordResetEmail(auth, email);
+                els.authButtons.classList.remove('hidden');
+                els.authLoading.classList.add('hidden');
+                showToast('Enlace enviado. Revisa tu correo.', 'success');
+            } catch (e) {
+                els.authButtons.classList.remove('hidden');
+                els.authLoading.classList.add('hidden');
+                console.error("Error reset password:", e);
+                showToast('Error: ' + e.message, 'error');
+            }
+        };
+
+        window.togglePassword = () => {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />';
+            } else {
+                input.type = 'password';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
+            }
+        };
+
+        els.btnPasskey.onclick = async () => {
+            const passed = await verifyPasskeyLocal();
+            if (passed) {
+                unlockApp();
+            } else {
+                showToast('Huella no reconocida. Intenta de nuevo.', 'error');
+            }
+        };
+
+        window.logout = async () => {
+            if(state.unsubDb) state.unsubDb();
+            await signOut(auth);
+            window.location.reload();
+        };
+
+        window.toggleFingerprint = async () => {
+            const hasFp = localStorage.getItem('sportlocker_passkey');
+            if (hasFp) {
+                if (confirm('¿Desactivar el ingreso con huella en este dispositivo?')) {
+                    localStorage.removeItem('sportlocker_passkey');
+                    showToast('Bloqueo por huella desactivado.', 'info');
+                    updateFpButton();
+                }
+            } else {
+                try {
+                    const publicKey = {
+                        challenge: new Uint8Array(32),
+                        rp: { name: "Sport Locker App" },
+                        user: { id: new Uint8Array(16), name: state.user.email, displayName: state.user.displayName || "Usuario" },
+                        pubKeyCredParams: [{type: "public-key", alg: -7}, {type: "public-key", alg: -257}],
+                        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+                        timeout: 60000,
+                        attestation: "none"
+                    };
+                    const cred = await navigator.credentials.create({ publicKey });
+                    const id = cred.rawId ? bufferToBase64url(cred.rawId) : cred.id;
+                    localStorage.setItem('sportlocker_passkey', id);
+                    showToast('Huella configurada! Se pedirá al entrar.', 'success');
+                    updateFpButton();
+                } catch (e) {
+                    showToast('No se pudo registrar la huella.', 'error');
+                }
+            }
+        };
+
+        function updateFpButton() {
+            const btn = document.getElementById('btn-toggle-fp');
+            const hasFp = localStorage.getItem('sportlocker_passkey');
+            if(hasFp) {
+                btn.classList.add('text-brand-neon', 'border-brand-neon/50');
+                btn.classList.remove('text-slate-400', 'border-slate-800');
+            } else {
+                btn.classList.remove('text-brand-neon', 'border-brand-neon/50');
+                btn.classList.add('text-slate-400', 'border-slate-800');
+            }
+        }
+
+        // Listener Global Auth
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // Validación de usuario exclusivo
+                if (user.email !== 'yohalvisarvelo@gmail.com') {
+                    await signOut(auth);
+                    state.user = null;
+                    els.authButtons.classList.remove('hidden');
+                    els.authLoading.classList.add('hidden');
+                    els.btnGoogle.classList.remove('hidden');
+                    if(els.emailForm) els.emailForm.classList.remove('hidden');
+                    if(els.emailDivider) els.emailDivider.classList.remove('hidden');
+                    els.btnPasskey.classList.add('hidden');
+                    els.authScreen.classList.remove('hidden');
+                    els.authScreen.classList.add('flex');
+                    showToast('Acceso denegado: Usuario no autorizado.', 'error');
+                    return;
+                }
+
+                state.user = user;
+                const hasFp = localStorage.getItem('sportlocker_passkey');
+                if (hasFp) {
+                    // Muestra botón de huella
+                    els.authButtons.classList.remove('hidden');
+                    els.authLoading.classList.add('hidden');
+                    els.btnGoogle.classList.add('hidden');
+                    if(els.emailForm) els.emailForm.classList.add('hidden');
+                    if(els.emailDivider) els.emailDivider.classList.add('hidden');
+                    els.btnPasskey.classList.remove('hidden');
+                    els.btnPasskey.classList.add('flex');
+                    // Intento automático
+                    const passed = await verifyPasskeyLocal();
+                    if(passed) unlockApp();
+                } else {
+                    // Entra directo
+                    unlockApp();
+                }
+            } else {
+                // Sin sesión
+                state.user = null;
+                els.authButtons.classList.remove('hidden');
+                els.authLoading.classList.add('hidden');
+                els.btnGoogle.classList.remove('hidden');
+                if(els.emailForm) els.emailForm.classList.remove('hidden');
+                if(els.emailDivider) els.emailDivider.classList.remove('hidden');
+                els.btnPasskey.classList.add('hidden');
+                els.authScreen.classList.remove('hidden');
+                els.authScreen.classList.add('flex');
+            }
+        });
+
+        // 5. Lógica de App y Firestore
+        function loadFirestoreData() {
+            if (state.unsubDb) state.unsubDb();
+            const colRef = collection(db, `users/${state.user.uid}/items`);
+            
+            // Suscripción en tiempo real
+            state.unsubDb = onSnapshot(colRef, (snapshot) => {
+                const arr = [];
+                snapshot.forEach(doc => {
+                    arr.push({ id: doc.id, ...doc.data() });
+                });
+                state.items = arr;
+                window.render();
+            });
+        }
+
+        window.handleFormSubmit = async (e) => {
+            e.preventDefault();
+            if(!state.user) return;
+            
+            const item = {
+                category: document.getElementById('input-category').value,
+                name: document.getElementById('input-name').value.trim(),
+                price: parseFloat(document.getElementById('input-price').value),
+                size: document.getElementById('input-size').value.trim(),
+                priority: document.querySelector('input[name="priority"]:checked')?.value || 'medium',
+                imageUrl: document.getElementById('input-image').value.trim() || null,
+                bought: false,
+                createdAt: Date.now()
+            };
+
+            try {
+                const newRef = doc(collection(db, `users/${state.user.uid}/items`));
+                await setDoc(newRef, item);
+                e.target.reset();
+                showToast('Fichaje guardado en la nube ☁️', 'success');
+            } catch(err) {
+                showToast('Error al guardar', 'error');
+            }
+        };
+
+        window.toggleBought = async (id, currentVal) => {
+            if(!state.user) return;
+            const itemRef = doc(db, `users/${state.user.uid}/items`, id);
+            await setDoc(itemRef, { bought: !currentVal }, { merge: true });
+            if(!currentVal) showToast('¡Fichaje completado!', 'success');
+        };
+
+        window.deleteItem = async (id) => {
+            if(!state.user) return;
+            if(confirm('¿Eliminar de tu colección?')) {
+                await deleteDoc(doc(db, `users/${state.user.uid}/items`, id));
+                showToast('Artículo eliminado', 'info');
+            }
+        };
+
+        window.setStatusFilter = (f) => {
+            state.statusFilter = f;
+            ['all','pending','bought'].forEach(k => {
+                const b = document.getElementById(`filter-btn-${k}`);
+                if(k===f) b.className = 'flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold bg-brand-neon text-brand-darkBg transition-p';
+                else b.className = 'flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition-p';
+            });
+            window.render();
+        };
+
+        // 6. UI Render (simplificado)
+        const CATS = {
+            camiseta: { label:'CAMISETA', c:'text-lime-400 border-lime-500/20' },
+            shorts: { label:'SHORTS', c:'text-blue-400 border-blue-500/20' },
+            pantalon: { label:'PANTALÓN', c:'text-indigo-400 border-indigo-500/20' },
+            zapatos: { label:'BOTAS', c:'text-emerald-400 border-emerald-500/20' },
+            gorra: { label:'GORRA', c:'text-amber-400 border-amber-500/20' },
+            otro: { label:'OTRO', c:'text-slate-400 border-slate-500/20' },
+        };
+
+        window.render = () => {
+            const grid = document.getElementById('wishlist-grid');
+            const empty = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            let list = state.items.filter(i => {
+                if(state.statusFilter === 'pending' && i.bought) return false;
+                if(state.statusFilter === 'bought' && !i.bought) return false;
+                return true;
+            });
+
+            const sortBy = document.getElementById('sort-select').value;
+            list.sort((a,b) => {
+                if(sortBy === 'price-desc') return b.price - a.price;
+                if(sortBy === 'priority') {
+                    const p = {high:0, medium:1, low:2};
+                    return (p[a.priority||'medium']) - (p[b.priority||'medium']);
+                }
+                return b.createdAt - a.createdAt; // date-desc
+            });
+
+            // Actualizar stats
+            const pending = state.items.filter(i=>!i.bought);
+            document.getElementById('stat-pending-count').textContent = pending.length;
+            document.getElementById('stat-bought-count').textContent = state.items.length - pending.length;
+            document.getElementById('stat-pending-price').textContent = '$' + pending.reduce((s,i)=>s+i.price,0).toFixed(2);
+
+            if(!list.length) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden'); empty.classList.add('flex');
+                return;
+            }
+            grid.classList.remove('hidden');
+            empty.classList.add('hidden'); empty.classList.remove('flex');
+
+            list.forEach((i, idx) => {
+                const c = CATS[i.category] || CATS.otro;
+                const p = {high:'🔴', medium:'🟠', low:'🔵'}[i.priority||'medium'];
+                
+                const card = document.createElement('div');
+                card.className = `group rounded-2xl border ${i.bought ? 'border-emerald-500/25 bg-emerald-950/10' : 'border-slate-800 bg-brand-cardBg'} overflow-hidden shadow-lg p-4 animate-slide-in card-delay-${Math.min(idx,5)}`;
+                
+                let imgHtml = '';
+                if(i.imageUrl) imgHtml = `<img src="${i.imageUrl}" class="w-full h-32 object-cover rounded-xl mb-3 ${i.bought?'opacity-50 grayscale':''}">`;
+
+                card.innerHTML = `
+                    ${imgHtml}
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[9px] font-black uppercase border ${c.c} px-2 py-0.5 rounded">${c.label} ${p}</span>
+                        <span class="font-black text-brand-neon ${i.bought?'line-through text-slate-500':''} whitespace-nowrap">$${i.price.toFixed(2)}</span>
+                    </div>
+                    <h3 class="font-bold text-sm text-white line-clamp-2 ${i.bought?'line-through text-slate-400':''}">${i.name}</h3>
+                    ${i.size ? `<p class="text-[10px] text-slate-500 mt-1">📐 Talla: ${i.size}</p>` : ''}
+                    
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between">
+                        <button onclick="window.toggleBought('${i.id}', ${i.bought})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${i.bought?'bg-slate-800 text-slate-400':'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}">
+                            ${i.bought ? '⏪ A pendientes' : '✅ Marcar fichado'}
+                        </button>
+                        <button onclick="window.deleteItem('${i.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        };
+
+        // 7. Toasts
+        function showToast(msg, type='info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const style = type==='error'?'bg-red-950 text-red-300 border-red-500/30':type==='success'?'bg-emerald-950 text-emerald-300 border-emerald-500/30':'bg-brand-cardBg text-brand-neon border-slate-800';
+            toast.className = `${style} border px-4 py-3 rounded-xl text-xs font-bold shadow-2xl animate-pop`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity=0; setTimeout(()=>toast.remove(),200); }, 3000);
+        }
+    </script>
+</body>
+</html>
