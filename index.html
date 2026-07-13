@@ -176,13 +176,20 @@
                                     <button onclick="window.setStatusFilter('bought')" id="filter-btn-bought" class="flex-1 px-3 py-1.5 rounded-lg text-[10px] font-bold transition-p text-slate-400 hover:text-white">Fichados</button>
                                 </div>
                             </div>
-                            <div class="flex flex-col gap-1.5">
+                            <div class="flex flex-col gap-1.5 flex-1">
                                 <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Ordenar</span>
                                 <select id="sort-select" onchange="window.render()" class="bg-brand-darkBg px-3 py-1.5 rounded-xl border border-slate-700 text-slate-100 text-[10px] font-bold focus:ring-2 focus:ring-brand-neon">
                                     <option value="date-desc">⬇ Más reciente</option>
                                     <option value="price-desc">💰 Mayor precio</option>
                                     <option value="priority">🔴 Prioridad</option>
                                 </select>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">Vista</span>
+                                <div class="flex rounded-xl bg-brand-darkBg p-1 border border-slate-700">
+                                    <button onclick="window.setViewMode('1-col')" id="view-btn-1-col" class="px-3 py-1.5 rounded-lg text-brand-neon bg-slate-800 transition-p" title="Vista Simple"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+                                    <button onclick="window.setViewMode('2-col')" id="view-btn-2-col" class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-p" title="Cuadrícula"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg></button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -303,6 +310,7 @@
             items: [],
             statusFilter: 'all',
             categoryFilter: 'all',
+            viewMode: '1-col',
             user: null,
             unsubDb: null,
             compressedImage: null
@@ -734,6 +742,16 @@
             window.render();
         };
 
+        window.setViewMode = (mode) => {
+            state.viewMode = mode;
+            ['1-col','2-col'].forEach(k => {
+                const b = document.getElementById(`view-btn-${k}`);
+                if(k===mode) b.className = 'px-3 py-1.5 rounded-lg text-brand-neon bg-slate-800 transition-p';
+                else b.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-p';
+            });
+            window.render();
+        };
+
         // 6. UI Render (simplificado)
         const CATS = {
             camiseta: { label:'CAMISETA', c:'text-lime-400 border-lime-500/20' },
@@ -747,6 +765,14 @@
         window.render = () => {
             const grid = document.getElementById('wishlist-grid');
             const empty = document.getElementById('empty-state');
+            
+            // Aplicar clase de grilla dinámica
+            if(state.viewMode === '2-col') {
+                grid.className = "grid grid-cols-2 sm:grid-cols-3 gap-3";
+            } else {
+                grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4";
+            }
+            
             grid.innerHTML = '';
 
             let list = state.items.filter(i => {
